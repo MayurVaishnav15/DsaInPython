@@ -40,20 +40,67 @@
 
 
 
-class arm:
-    def func(self,input:int):
-        p = len(str(input))
-        chk = input
-        total = 0
-        for i in range(0,p):
-            last = input%10
-            total += last**p
-            input//=10
-        print(total)
-        if total == chk:
-            print("Armstrong Number")
-        else:
-            print("Not")
+# class arm:
+#     def func(self,input:int):
+#         p = len(str(input))
+#         chk = input
+#         total = 0
+#         for i in range(0,p):
+#             last = input%10
+#             total += last**p
+#             input//=10
+#         print(total)
+#         if total == chk:
+#             print("Armstrong Number")
+#         else:
+#             print("Not")
 
-obj = arm()
-obj.func(1634)
+# obj = arm()
+# obj.func(1634)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class Sol:
+    def funC(self,input:int):
+        lengt = len(str(input))
+        total = 0
+        chk=input
+
+        for i in range(0,lengt):
+            last = input%10
+            total += last**lengt
+            input//=10
+        if(chk==total):
+            print("Armstrong")
+        else:
+            print("Not Armstrong")
+
+obj1 = Sol()
+obj1.funC(1634)
