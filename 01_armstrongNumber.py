@@ -64,43 +64,58 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-class Sol:
-    def funC(self,input:int):
-        lengt = len(str(input))
-        total = 0
-        chk=input
-
-        for i in range(0,lengt):
-            last = input%10
-            total += last**lengt
-            input//=10
-        if(chk==total):
-            print("Armstrong")
+class Arm:
+    def ArmstrongNumber(self, n:int)->str:
+        nod = len(str(n))
+        chk = n
+        total =0
+        while(n>0): #123
+            last = n%10
+            total = total + last**nod
+            n//=10
+        if (total == chk):
+            return 'Armstrong Number'
         else:
-            print("Not Armstrong")
+            return "Not Armstrong Number"
 
-obj1 = Sol()
-obj1.funC(1634)
+if __name__ == "__main__":
+    obj = Arm()
+    input = int(input("Enter your input: "))
+    print(obj.ArmstrongNumber(input))
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# class Sol:
+#     def funC(self,input:int):
+#         lengt = len(str(input))
+#         total = 0
+#         chk=input
+
+#         for i in range(0,lengt):
+#             last = input%10
+#             total += last**lengt
+#             input//=10
+#         if(chk==total):
+#             print("Armstrong")
+#         else:
+#             print("Not Armstrong")
+
+# obj1 = Sol()
+# obj1.funC(1634)
