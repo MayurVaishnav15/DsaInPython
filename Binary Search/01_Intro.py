@@ -25,23 +25,45 @@
 
 
 
-# Recursive Technique
-class Binary:
+# # Recursive Technique
+# class Binary:
+#     @staticmethod
+#     def bs(input,low,high,target):
+#         if(low>high):
+#             return 
+#         mid = low+(high-low)//2
+#         if(input[mid]==target):
+#             return mid
+#         elif(input[mid]<target):
+#             return Binary.bs(input,mid+1,high,target)
+#         else:
+#             return Binary.bs(input,low,mid-1,target)
+
+
+# Arr = list(map(int,input("Enter Array: ").split()))
+# target = int(input("Enter target value: "))
+# obj = Binary()
+# print(obj.bs(Arr,0,len(Arr)-1,target))
+
+
+
+
+
+
+class RecBinarySearch:
     @staticmethod
-    def bs(input,low,high,target):
-        if(low>high):
-            return 
-        mid = low+(high-low)//2
-        if(input[mid]==target):
+    def rbs(inputArr:list,target:int,left,right)->int:
+        if left>right:
+            return
+        mid = left+(right-left)//2
+        if inputArr[mid]==target:
             return mid
-        elif(input[mid]<target):
-            return Binary.bs(input,mid+1,high,target)
+        elif inputArr[mid]<target:
+            return RecBinarySearch.rbs(inputArr,target,mid+1,right)
         else:
-            return Binary.bs(input,low,mid-1,target)
+            return RecBinarySearch.rbs(inputArr,target,left,mid-1)
 
-
-Arr = list(map(int,input("Enter Array: ").split()))
-target = int(input("Enter target value: "))
-obj = Binary()
-print(obj.bs(Arr,0,len(Arr)-1,target))
-
+ArrInput = list(map(int,input("Enter the Array: ").split()))
+target = int(input("Enter Target Value: "))
+obj = RecBinarySearch()
+print(obj.rbs(ArrInput,target,0,len(ArrInput)-1))  
